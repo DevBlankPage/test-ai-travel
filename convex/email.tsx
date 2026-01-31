@@ -8,7 +8,7 @@ import React from "react";
 import { getIdentityOrThrow } from "./utils";
 import { rateLimiter } from "./rateLimit";
 
-const resend = new Resend("re_YW3HtfS5_8XD87g7Lmenhw3U6128yn7EE");
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const sendInvite = action({
   args: { planId: v.id("plan"), email: v.string() },
@@ -46,10 +46,10 @@ export const sendInvite = action({
       email: args.email,
     });
 
-    const BASE_URL = process.env.HOSTING_URL ?? "https://travelplannerai.site";
+    const BASE_URL = process.env.HOSTING_URL ?? "http://localhost:3000";
 
     const { data, error } = await resend.emails.send({
-      from: "NOMORA <support@travelplannerai.site>",
+      from: "NOMORA <onboarding@resend.dev>",
       to: args.email,
       subject: `You've been invited to join a travel plan`,
       react: (

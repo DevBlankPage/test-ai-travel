@@ -6,14 +6,25 @@ import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
 import { useQuery } from "convex-helpers/react/cache/hooks";
 import { Search } from "lucide-react";
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useState, useEffect } from "react";
+import { useAuth } from "@clerk/nextjs";
+import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
+  const { isSignedIn, isLoaded } = useAuth();
+  const router = useRouter();
   const [searchPlanText, setSearchPlanText] = useState("");
   const plans = useQuery(api.plan.getAllPlansForAUser, {});
 
   const [filteredPlans, setFilteredPlans] = useState<typeof plans>();
   const finalPlans = filteredPlans ?? plans;
+
+  // Redirect to home if not signed in
+  useEffect(() => {
+    if (isLoaded && !isSignedIn) {
+      router.push("/");
+    }
+  }, [isLoaded, isSignedIn, router]);
 
   const handleSearch = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;

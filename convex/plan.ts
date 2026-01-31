@@ -98,7 +98,13 @@ export const getAllUsersForAPlan = query({
 
 export const getAllPlansForAUser = query({
   handler: async (ctx) => {
-    const identity = await getIdentityOrThrow(ctx);
+    const identity = await ctx.auth.getUserIdentity();
+
+    // Return empty array if not authenticated (e.g., when signing out)
+    if (!identity) {
+      return [];
+    }
+
     const { subject } = identity;
     const [ownPlans, sharedPlans] = await Promise.all([
       ctx.db

@@ -34,10 +34,10 @@ const InviteEmail = ({
           <Container className="border border-solid border-[#eaeaea] rounded my-[140px] mx-auto p-[20px]">
             <Section className="mt-[32px]">
               <Img
-                src={`https://travelplannerai.site/tarvelplannerai-logo.png`}
+                src="https://i.ibb.co/dJP6LRCL/nomora.png"
                 alt="NOMORA logo"
-                width={160}
-                height={48}
+                width={250}
+                style={{ height: "auto" }}
               />
             </Section>
             <Section className="text-center mt-[32px] mb-[32px]">
